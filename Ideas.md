@@ -31,11 +31,16 @@ The Images will not be a blank slate, they will have some things already configu
     - Would speed up loading of apps, because of less storage reads and such.
   - ZRAM?
     - Could limit the swapping to disc, which would cause excess writes/reads and decrease the lifetime of the used storage.
+      - Even if there will be no physical swap, it still has benefits.
+    - Since ZRAM provides block devices, mounting it to portage's tmp seems like a good idea, too.
     - Need to decide between better compression and faster one. Probably faster one.
-  - Optimized ARM memcpy and friends?
+  - Optimized ARM assembly memcpy and friends?
     - Faster memory = faster everything!
     - Need to confirm if it actually helps or not.
     - May whip up a patch for glibc instead of throwing it in `/etc/ld.preload`.
+  - Apply Pyra patches to pf-kernel?
+    - Would give us a small speed boost too.
+    - `UKSM` would also decrease memory usage.
 
 - General
   - Set up 99% of the things via global settings
@@ -43,6 +48,7 @@ The Images will not be a blank slate, they will have some things already configu
   - OpenRC, no systemd crap.
   - Sound?
     - vifino would like to have Pulse on top of JACK on top of ALSA.
+      - Would result in higher flexibility, though a couple MB more of ram and higher CPU usage.
     - luke-jr would like to not have Pulse at all.
     - Pro Pulse
       - Compatibility with Pyra OS and software, which doesn't support ALSA (or JACK).
