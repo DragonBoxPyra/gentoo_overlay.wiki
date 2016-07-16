@@ -55,3 +55,6 @@ The Images will not be a blank slate, they will have some things already configu
     - Con
       - Pulse is Pulse.
       - Given hardware mixing, lost of CPU cycles.
+  - Maybe apply mptcp patches to kernel and such?
+    - Multi Path TCP would allow aggregation of links such as mobile data and wifi to get sustained connections or higher speed given that the server the connection is to also has mptcp.
+    - Doesn't break things! \o/
